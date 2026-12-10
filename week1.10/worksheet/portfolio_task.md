@@ -78,7 +78,7 @@ For every station where more than 5 trips started in November 2026, show:
 2. the number of trips that started there in November 2026
 
 Show **the busiest station first**. If two stations have the same number of trips, sort them by **station name, A to Z**.
-
+select s.name, count() as num_of_trips_november join trips t 
 ---
 
 5. Electric Bike - Biggest Spenders.
