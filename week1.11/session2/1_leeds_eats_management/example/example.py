@@ -56,7 +56,7 @@ def show_restaurants_by_cuisine(conn, cuisine):
     query = "SELECT name, postcode FROM restaurants WHERE cuisine = ?;"
     rows = conn.execute(query, (cuisine,)).fetchall()
 
-    if not rows:
+    if not rows: #checks if rows is empty
         print(f"No {cuisine} restaurants found.")
         return
 
@@ -72,7 +72,7 @@ def count_orders(conn, customer_id, restaurant_id):
         FROM orders
         WHERE customer_id = ? AND restaurant_id = ?;
     """
-    count = conn.execute(query, (customer_id, restaurant_id)).fetchone()[0]
+    count = conn.execute(query, (customer_id, restaurant_id)).fetchone()[0] 
     print(f"Customer {customer_id} has {count} order(s) from restaurant {restaurant_id}.")
 
 
@@ -168,15 +168,15 @@ def main():
     """Run each example in turn, then close the connection, even after an error."""
     conn = get_connection()
     try:
-        print("\n--- Many rows ---");      show_restaurants(conn)
-        print("\n--- One row ---");        show_average_price(conn)
-        print("\n--- ? placeholders ---")
-        show_restaurants_by_cuisine(conn, "Italian")
-        count_orders(conn, 1, 1)
-        print("\n--- SQL injection ---");  injection_demo(conn)
-        print("\n--- Changing data ---");  change_data_demo(conn)
-        print("\n--- Catching errors ---"); error_demo(conn)
-        print("\n--- A chart ---");        chart_demo(conn)
+        #print("\n--- Many rows ---");      show_restaurants(conn)
+        #print("\n--- One row ---");        show_average_price(conn)
+        #print("\n--- ? placeholders ---")
+        #show_restaurants_by_cuisine(conn, "Italian")
+        #count_orders(conn, 1, 1)
+        #print("\n--- SQL injection ---");  injection_demo(conn)
+        #print("\n--- Changing data ---");  change_data_demo(conn)
+        #print("\n--- Catching errors ---"); error_demo(conn)
+        #print("\n--- A chart ---");        chart_demo(conn)
     finally:
         conn.close()
 

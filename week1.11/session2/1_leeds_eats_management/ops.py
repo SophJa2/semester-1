@@ -38,7 +38,18 @@ def busiest_restaurants(conn):
 
     Shows each restaurant's name and number of orders, busiest first.
     """
-    print("Not written yet.")
+    query = """
+        SELECT r.name,count(order_id) as number_of_orders
+        FROM restaurants r 
+        JOIN orders o ON r.restaurant_id=o.restaurant_id
+        GROUP BY r.restaurant_id
+        ORDER BY number_of_orders desc
+        LIMIT 5;
+    """
+    rows = conn.execute(query).fetchall()
+    for name,num in rows:
+        print(f"{name} {num}")
+
 
 
 def orders_waiting_for_a_driver(conn):
@@ -47,8 +58,16 @@ def orders_waiting_for_a_driver(conn):
     Shows the order ID, the restaurant's name and the order time, oldest
     first, so the longest-waiting orders are at the top.
     """
-    print("Not written yet.")
-
+    query = """
+        SELECT o.order_id,r.name,o.order_time
+        FROM restaurants r 
+        JOIN orders o ON r.restaurant_id=o.restaurant_id
+        WHERE o.driver_id is NULL 
+        ORDER BY o.order_time asc;
+    """
+    rows = conn.execute(query).fetchall()
+    for order,name,order_time in rows:
+        print(f"{order} {name} {order_time}")
 
 def assign_driver(conn):
     """Assign a driver to an order.

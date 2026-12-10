@@ -16,7 +16,7 @@ for (name,) in rows:
 
 update = "UPDATE orders SET status = ? WHERE order_id = ?;"
 conn.execute(update, ("delivered", 1050)) # the the ?s are filled in order
-conn.commit()
+conn.commit() #must commit if you want to change the database
 
 # we have to close our connection at the end! The main.py already does this for you.
 conn.close()
