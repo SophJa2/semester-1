@@ -7,7 +7,7 @@ select m.first_name,m.last_name, count(t.trip_id) as number_of_trips from member
 
 -- W3
 
-select t.trip_id,m.last_name,t.start_station,t.duration_mins from trips t join members m on m.member_id=t.member_id where t.duration_mins > 60 order by t.duration_mins desc;
+select t.trip_id,m.last_name,s.name,t.duration_mins from trips t join members m on m.member_id=t.member_id join stations s on t.start_station=s.station_id where t.duration_mins > 60 order by t.duration_mins desc;
 
 -- W4
 
